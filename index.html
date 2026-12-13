@@ -10,7 +10,6 @@
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-  <!-- Encabezado principal (30% Verde oscuro + acento 10% Rojo) -->
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a href="#transportistas" class="brand" aria-label="PETROPERÚ Conecta, ir al inicio">
@@ -43,7 +42,6 @@
     </div>
   </header>
 
-  <!-- Aviso de transparencia y simulación -->
   <div class="sim-banner" role="note">
     <div class="container sim-banner-inner">
       <p>
@@ -58,9 +56,7 @@
   <!-- Contenido principal con 3 interfaces mediante hash -->
   <main id="main-content" class="container main-content" tabindex="-1">
 
-    <!-- =========================================================
-         S1: TRANSPORTISTAS
-         ========================================================= -->
+
     <section id="view-transportistas" class="view-section" aria-labelledby="s1-heading">
       <header class="view-header">
         <span class="view-tag">S1 · Perfil de ruta</span>
@@ -69,7 +65,7 @@
       </header>
 
       <div class="workspace-grid">
-        <!-- Columna izquierda: Búsqueda, filtros y tarjetas de estaciones -->
+     
         <div class="col-primary">
           <article class="card" aria-labelledby="s1-search-title">
             <h2 id="s1-search-title" class="card-title">Búsqueda y filtros de estaciones</h2>
@@ -112,9 +108,7 @@
           </article>
         </div>
 
-        <!-- Columna derecha: IA Recomendadora + Planificación de abastecimiento -->
         <aside class="col-secondary" aria-label="Asistente y planificación de ruta">
-          <!-- Módulo de IA S1 -->
           <article class="card ai-card" aria-labelledby="s1-ai-title">
             <div class="ai-header">
               <div>
@@ -175,7 +169,6 @@
             </div>
           </article>
 
-          <!-- Planificación de abastecimiento -->
           <article class="card" aria-labelledby="s1-planner-title">
             <h2 id="s1-planner-title" class="card-title">Planificación de abastecimiento</h2>
             <p class="card-desc">Organiza tus paradas estimadas antes de salir a ruta.</p>
@@ -228,9 +221,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         S2: EMPRESARIOS
-         ========================================================= -->
+  
     <section id="view-empresarios" class="view-section" aria-labelledby="s2-heading" hidden>
       <header class="view-header">
         <span class="view-tag">S2 · Gestión corporativa</span>
@@ -239,7 +230,6 @@
       </header>
 
       <div class="workspace-grid">
-        <!-- Columna izquierda: Formulario de cotización + Requisitos -->
         <div class="col-primary">
           <article class="card" aria-labelledby="s2-form-title">
             <h2 id="s2-form-title" class="card-title">Cotización y solicitud de abastecimiento</h2>
@@ -308,7 +298,6 @@
             <div id="s2-quote-result" class="quote-box" aria-live="polite" hidden></div>
           </article>
 
-          <!-- Requisitos para abastecimiento -->
           <article class="card" aria-labelledby="s2-req-title">
             <div class="card-header-flex">
               <h2 id="s2-req-title" class="card-title">Requisitos para abastecimiento</h2>
@@ -322,9 +311,7 @@
           </article>
         </div>
 
-        <!-- Columna derecha: IA Recomendadora de Volúmenes + Estado de solicitudes -->
         <aside class="col-secondary" aria-label="Asistente de volúmenes y seguimiento">
-          <!-- Módulo de IA S2 -->
           <article class="card ai-card" aria-labelledby="s2-ai-title">
             <div class="ai-header">
               <div>
@@ -409,9 +396,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         S3: CONDUCTORES PARTICULARES
-         ========================================================= -->
+ 
     <section id="view-conductores" class="view-section" aria-labelledby="s3-heading" hidden>
       <header class="view-header">
         <span class="view-tag">S3 · Uso particular</span>
@@ -420,7 +405,6 @@
       </header>
 
       <div class="workspace-grid">
-        <!-- Columna izquierda: Comparador de combustibles + Compatibilidad vehicular -->
         <div class="col-primary">
           <article class="card" aria-labelledby="s3-compare-title">
             <div class="card-header-flex">
@@ -458,7 +442,6 @@
             </div>
           </article>
 
-          <!-- Verificador de compatibilidad vehicular -->
           <article class="card" aria-labelledby="s3-compat-title">
             <h2 id="s3-compat-title" class="card-title">Verificador de compatibilidad vehicular</h2>
             <p class="card-desc">Evalúa si un combustible se ajusta al tipo de motor de tu vehículo.</p>
