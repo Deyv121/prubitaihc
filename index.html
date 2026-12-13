@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PETROPERÚ Conecta: plataforma informativa para transportistas, empresarios y conductores particulares.">
+  <title>PETROPERÚ Conecta</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado principal (30% Verde oscuro + acento 10% Rojo) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#transportistas" class="brand" aria-label="PETROPERÚ Conecta, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="6" fill="#C8102E"/>
+            <path d="M14 5C14 5 8.5 11.4 8.5 15.8C8.5 18.9 11 21.5 14 21.5C17 21.5 19.5 18.9 19.5 15.8C19.5 11.4 14 5 14 5Z" fill="#FFFFFF"/>
+            <circle cx="14" cy="16.2" r="2.2" fill="#0A4D33"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>PETROPERÚ</strong>
+          <small>Conecta</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal por perfil">
+        <ul class="nav-list">
+          <li>
+            <a href="#transportistas" class="nav-link" data-route="transportistas">Transportistas</a>
+          </li>
+          <li>
+            <a href="#empresarios" class="nav-link" data-route="empresarios">Empresarios</a>
+          </li>
+          <li>
+            <a href="#conductores" class="nav-link" data-route="conductores">Conductores</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Aviso de transparencia y simulación -->
+  <div class="sim-banner" role="note">
+    <div class="container sim-banner-inner">
+      <p>
+        <strong>Modo informativo y de simulación:</strong> Los precios, volúmenes y asistentes de IA son referenciales. No se realizan compras ni operaciones comerciales reales.
+      </p>
+    </div>
+  </div>
+
+  <!-- Región de retroalimentación accesible -->
+  <div id="global-status" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Contenido principal con 3 interfaces mediante hash -->
+  <main id="main-content" class="container main-content" tabindex="-1">
+
+    <!-- =========================================================
+         S1: TRANSPORTISTAS
+         ========================================================= -->
+    <section id="view-transportistas" class="view-section" aria-labelledby="s1-heading">
+      <header class="view-header">
+        <span class="view-tag">S1 · Perfil de ruta</span>
+        <h1 id="s1-heading" tabindex="-1">Transportistas</h1>
+        <p class="view-subtitle">Encuentra combustible, compara precios en ruta, revisa disponibilidad y planifica tu abastecimiento.</p>
+      </header>
+
+      <div class="workspace-grid">
+        <!-- Columna izquierda: Búsqueda, filtros y tarjetas de estaciones -->
+        <div class="col-primary">
+          <article class="card" aria-labelledby="s1-search-title">
+            <h2 id="s1-search-title" class="card-title">Búsqueda y filtros de estaciones</h2>
+
+            <div class="search-row">
+              <div class="input-group grow">
+                <label for="s1-search" class="sr-only">Buscar estación, ruta o zona</label>
+                <input
+                  type="search"
+                  id="s1-search"
+                  class="input-control"
+                  placeholder="Buscar estación o ruta (ej. Norte, Panamericana, Callao)..."
+                  autocomplete="off"
+                >
+              </div>
+              <div class="input-group sort-group">
+                <label for="s1-sort" class="sr-only">Ordenar estaciones</label>
+                <select id="s1-sort" class="input-control">
+                  <option value="price-asc">Ordenar: Menor precio</option>
+                  <option value="availability">Ordenar: Disponibilidad</option>
+                  <option value="name-asc">Ordenar: Nombre (A-Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filtros rápidos de combustible y servicios">
+              <div id="s1-filters" class="chip-group">
+                <button type="button" class="chip" data-filter="Diésel" aria-pressed="false">Diésel</button>
+                <button type="button" class="chip" data-filter="GNV" aria-pressed="false">GNV</button>
+                <button type="button" class="chip" data-filter="Gasolina" aria-pressed="false">Gasolina</button>
+                <button type="button" class="chip" data-filter="24h" aria-pressed="false">24h</button>
+                <button type="button" class="chip" data-filter="Mayoristas" aria-pressed="false">Mayoristas</button>
+              </div>
+              <button type="button" id="s1-reset-filters" class="btn-link">Limpiar filtros</button>
+            </div>
+
+            <p id="s1-results-count" class="meta-count" aria-live="polite"></p>
+
+            <div id="s1-stations-list" class="station-list"></div>
+          </article>
+        </div>
+
+        <!-- Columna derecha: IA Recomendadora + Planificación de abastecimiento -->
+        <aside class="col-secondary" aria-label="Asistente y planificación de ruta">
+          <!-- Módulo de IA S1 -->
+          <article class="card ai-card" aria-labelledby="s1-ai-title">
+            <div class="ai-header">
+              <div>
+                <span class="ai-badge">IA Simulada</span>
+                <h2 id="s1-ai-title" class="card-title">IA Recomendadora de Estaciones</h2>
+              </div>
+              <label class="switch-control">
+                <input type="checkbox" id="s1-ai-toggle" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+                <span id="s1-ai-status-text" class="switch-label">Activa</span>
+              </label>
+            </div>
+
+            <div id="s1-ai-disabled-msg" class="ai-disabled-box" hidden>
+              <p>Has desactivado la asistencia de IA. Puedes buscar, filtrar y planificar tus paradas de forma 100 % manual.</p>
+            </div>
+
+            <div id="s1-ai-body">
+              <div id="s1-ai-recommendation" class="ai-output" aria-live="polite"></div>
+
+              <div class="ai-prefs-wrap">
+                <button
+                  type="button"
+                  id="s1-ai-prefs-toggle"
+                  class="btn btn-secondary btn-sm"
+                  aria-expanded="false"
+                  aria-controls="s1-ai-prefs-panel"
+                >
+                  Editar preferencias
+                </button>
+
+                <div id="s1-ai-prefs-panel" class="prefs-panel" hidden>
+                  <div class="form-grid-compact">
+                    <div class="field">
+                      <label for="s1-ai-fuel">Combustible principal</label>
+                      <select id="s1-ai-fuel" class="input-control">
+                        <option value="Diésel">Diésel</option>
+                        <option value="GNV">GNV</option>
+                        <option value="Gasolina">Gasolina</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="s1-ai-priority">Prioridad</label>
+                      <select id="s1-ai-priority" class="input-control">
+                        <option value="balanced">Equilibrio (precio y stock)</option>
+                        <option value="price">Menor precio</option>
+                        <option value="24h">Atención 24h garantizada</option>
+                      </select>
+                    </div>
+                  </div>
+                  <label class="checkbox-inline">
+                    <input type="checkbox" id="s1-ai-mayorista">
+                    <span>Solo estaciones con atención a mayoristas</span>
+                  </label>
+                  <button type="button" id="s1-ai-apply-prefs" class="btn btn-primary btn-sm">Recalcular sugerencia</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Planificación de abastecimiento -->
+          <article class="card" aria-labelledby="s1-planner-title">
+            <h2 id="s1-planner-title" class="card-title">Planificación de abastecimiento</h2>
+            <p class="card-desc">Organiza tus paradas estimadas antes de salir a ruta.</p>
+
+            <form id="s1-planner-form" novalidate>
+              <div class="field">
+                <label for="s1-plan-station">Estación seleccionada *</label>
+                <select id="s1-plan-station" class="input-control" required></select>
+              </div>
+
+              <div class="form-grid-compact">
+                <div class="field">
+                  <label for="s1-plan-fuel">Combustible *</label>
+                  <select id="s1-plan-fuel" class="input-control" required>
+                    <option value="Diésel">Diésel</option>
+                    <option value="GNV">GNV</option>
+                    <option value="Gasolina">Gasolina</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="s1-plan-volume">Volumen (gal / m³) *</label>
+                  <input type="number" id="s1-plan-volume" class="input-control" min="1" max="500" step="1" placeholder="Ej. 45" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="s1-plan-route">Ruta o tramo *</label>
+                <input type="text" id="s1-plan-route" class="input-control" placeholder="Ej. Lima - Trujillo (Km 120)" required>
+              </div>
+
+              <div class="field">
+                <label for="s1-plan-datetime">Horario estimado de parada *</label>
+                <input type="datetime-local" id="s1-plan-datetime" class="input-control" required>
+              </div>
+
+              <p id="s1-plan-error" class="form-error" role="alert" hidden></p>
+
+              <div class="btn-row">
+                <button type="submit" class="btn btn-accent">Agregar parada</button>
+                <button type="button" id="s1-plan-clear" class="btn btn-secondary">Vaciar plan</button>
+              </div>
+            </form>
+
+            <div class="divider"></div>
+
+            <div id="s1-plan-summary" class="summary-strip" aria-live="polite"></div>
+            <ul id="s1-plan-list" class="planned-list" aria-label="Paradas planificadas"></ul>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         S2: EMPRESARIOS
+         ========================================================= -->
+    <section id="view-empresarios" class="view-section" aria-labelledby="s2-heading" hidden>
+      <header class="view-header">
+        <span class="view-tag">S2 · Gestión corporativa</span>
+        <h1 id="s2-heading" tabindex="-1">Empresarios</h1>
+        <p class="view-subtitle">Simula cotizaciones referenciales, verifica requisitos documentarios y haz seguimiento a tus solicitudes de abastecimiento.</p>
+      </header>
+
+      <div class="workspace-grid">
+        <!-- Columna izquierda: Formulario de cotización + Requisitos -->
+        <div class="col-primary">
+          <article class="card" aria-labelledby="s2-form-title">
+            <h2 id="s2-form-title" class="card-title">Cotización y solicitud de abastecimiento</h2>
+            <p class="card-desc">Completa los datos para estimar costos referenciales y registrar una solicitud simulada (sin compromiso comercial real).</p>
+
+            <form id="s2-quote-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="s2-company">Razón social *</label>
+                  <input type="text" id="s2-company" class="input-control" placeholder="Ej. Logística Andina S.A.C." required>
+                </div>
+                <div class="field">
+                  <label for="s2-ruc">RUC (11 dígitos) *</label>
+                  <input type="text" id="s2-ruc" class="input-control" inputmode="numeric" maxlength="11" placeholder="Ej. 20123456789" aria-describedby="s2-ruc-help" required>
+                  <small id="s2-ruc-help" class="field-help">Debe iniciar con 10 o 20.</small>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="s2-fuel">Tipo de combustible *</label>
+                  <select id="s2-fuel" class="input-control" required>
+                    <option value="Diésel B5 S-50">Diésel B5 S-50 (S/ 15.10 / gal)</option>
+                    <option value="Gasolina Premium">Gasolina Premium (S/ 16.40 / gal)</option>
+                    <option value="Gasolina Regular">Gasolina Regular (S/ 14.90 / gal)</option>
+                    <option value="GLP Granel">GLP Granel (S/ 8.30 / gal)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="s2-volume">Volumen estimado (galones) *</label>
+                  <input type="number" id="s2-volume" class="input-control" min="500" max="100000" step="50" value="2500" aria-describedby="s2-vol-help" required>
+                  <small id="s2-vol-help" class="field-help">Mínimo 500 gal. Descuento por volumen desde 3,000 gal.</small>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="s2-frequency">Frecuencia de entrega *</label>
+                  <select id="s2-frequency" class="input-control" required>
+                    <option value="Única">Entrega única</option>
+                    <option value="Semanal">Semanal</option>
+                    <option value="Quincenal" selected>Quincenal</option>
+                    <option value="Mensual">Mensual</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="s2-date">Fecha estimada de entrega *</label>
+                  <input type="date" id="s2-date" class="input-control" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="s2-address">Dirección de planta o almacén *</label>
+                <input type="text" id="s2-address" class="input-control" placeholder="Ej. Av. Néstor Gambetta 4500, Callao" required>
+              </div>
+
+              <p id="s2-form-error" class="form-error" role="alert" hidden></p>
+
+              <div class="btn-row">
+                <button type="button" id="s2-calc-btn" class="btn btn-primary">Calcular cotización</button>
+                <button type="submit" class="btn btn-accent">Enviar solicitud (Simulación)</button>
+                <button type="button" id="s2-reset-btn" class="btn btn-secondary">Limpiar</button>
+              </div>
+            </form>
+
+            <div id="s2-quote-result" class="quote-box" aria-live="polite" hidden></div>
+          </article>
+
+          <!-- Requisitos para abastecimiento -->
+          <article class="card" aria-labelledby="s2-req-title">
+            <div class="card-header-flex">
+              <h2 id="s2-req-title" class="card-title">Requisitos para abastecimiento</h2>
+              <span id="s2-req-progress" class="badge badge-neutral">0 de 5 verificados</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="s2-req-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <p class="card-desc">Marca los documentos que ya tienes listos y despliega cada ítem para revisar el detalle.</p>
+            <div id="s2-req-list" class="req-list"></div>
+          </article>
+        </div>
+
+        <!-- Columna derecha: IA Recomendadora de Volúmenes + Estado de solicitudes -->
+        <aside class="col-secondary" aria-label="Asistente de volúmenes y seguimiento">
+          <!-- Módulo de IA S2 -->
+          <article class="card ai-card" aria-labelledby="s2-ai-title">
+            <div class="ai-header">
+              <div>
+                <span class="ai-badge">IA Simulada</span>
+                <h2 id="s2-ai-title" class="card-title">IA Recomendadora de Volúmenes</h2>
+              </div>
+              <label class="switch-control">
+                <input type="checkbox" id="s2-ai-toggle" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+                <span id="s2-ai-status-text" class="switch-label">Activa</span>
+              </label>
+            </div>
+
+            <div id="s2-ai-disabled-msg" class="ai-disabled-box" hidden>
+              <p>Has desactivado la IA de volúmenes. Puedes ingresar manualmente la cantidad deseada en el formulario de cotización.</p>
+            </div>
+
+            <div id="s2-ai-body">
+              <div id="s2-ai-recommendation" class="ai-output" aria-live="polite"></div>
+
+              <div class="ai-prefs-wrap">
+                <button
+                  type="button"
+                  id="s2-ai-prefs-toggle"
+                  class="btn btn-secondary btn-sm"
+                  aria-expanded="false"
+                  aria-controls="s2-ai-prefs-panel"
+                >
+                  Editar criterios
+                </button>
+
+                <div id="s2-ai-prefs-panel" class="prefs-panel" hidden>
+                  <div class="form-grid-compact">
+                    <div class="field">
+                      <label for="s2-ai-fleet">Unidades en flota</label>
+                      <input type="number" id="s2-ai-fleet" class="input-control" min="1" max="500" value="12">
+                    </div>
+                    <div class="field">
+                      <label for="s2-ai-consumption">Consumo semanal / unidad (gal)</label>
+                      <input type="number" id="s2-ai-consumption" class="input-control" min="10" max="1000" value="140">
+                    </div>
+                  </div>
+                  <div class="form-grid-compact">
+                    <div class="field">
+                      <label for="s2-ai-freq">Periodo de reposición</label>
+                      <select id="s2-ai-freq" class="input-control">
+                        <option value="Semanal">Semanal (1 sem.)</option>
+                        <option value="Quincenal" selected>Quincenal (2 sem.)</option>
+                        <option value="Mensual">Mensual (4 sem.)</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="s2-ai-margin">Margen de seguridad</label>
+                      <select id="s2-ai-margin" class="input-control">
+                        <option value="0.10">10 % (Estándar)</option>
+                        <option value="0.15" selected>15 % (Recomendado)</option>
+                        <option value="0.20">20 % (Alta demanda)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="button" id="s2-ai-apply-prefs" class="btn btn-primary btn-sm">Recalcular volumen</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Estado de solicitudes -->
+          <article class="card" aria-labelledby="s2-status-title">
+            <div class="card-header-flex">
+              <h2 id="s2-status-title" class="card-title">Estado de solicitudes</h2>
+              <label for="s2-requests-filter" class="sr-only">Filtrar por estado</label>
+              <select id="s2-requests-filter" class="input-control input-sm">
+                <option value="ALL">Todas</option>
+                <option value="En revisión">En revisión</option>
+                <option value="Cotizado">Cotizado</option>
+                <option value="Cancelada">Canceladas</option>
+              </select>
+            </div>
+            <div id="s2-requests-list" class="requests-list" aria-live="polite"></div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         S3: CONDUCTORES PARTICULARES
+         ========================================================= -->
+    <section id="view-conductores" class="view-section" aria-labelledby="s3-heading" hidden>
+      <header class="view-header">
+        <span class="view-tag">S3 · Uso particular</span>
+        <h1 id="s3-heading" tabindex="-1">Conductores Particulares</h1>
+        <p class="view-subtitle">Compara combustibles, verifica compatibilidad orientativa según tu motor y consulta consejos de seguridad.</p>
+      </header>
+
+      <div class="workspace-grid">
+        <!-- Columna izquierda: Comparador de combustibles + Compatibilidad vehicular -->
+        <div class="col-primary">
+          <article class="card" aria-labelledby="s3-compare-title">
+            <div class="card-header-flex">
+              <h2 id="s3-compare-title" class="card-title">Comparador de combustibles</h2>
+              <label for="s3-fuel-sort" class="sr-only">Ordenar tabla de combustibles</label>
+              <select id="s3-fuel-sort" class="input-control input-sm">
+                <option value="default">Orden: Estándar</option>
+                <option value="price-asc">Menor precio</option>
+                <option value="emissions">Menores emisiones</option>
+              </select>
+            </div>
+
+            <div id="s3-fuel-filters" class="chip-group" role="group" aria-label="Filtrar combustibles a comparar">
+              <button type="button" class="chip is-active" data-category="ALL" aria-pressed="true">Todos</button>
+              <button type="button" class="chip" data-category="Gasolina" aria-pressed="false">Gasolinas</button>
+              <button type="button" class="chip" data-category="Diésel" aria-pressed="false">Diésel</button>
+              <button type="button" class="chip" data-category="Gas" aria-pressed="false">GNV / GLP</button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <caption class="sr-only">Tabla comparativa de combustibles disponibles en Perú</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Combustible</th>
+                    <th scope="col">Referencia</th>
+                    <th scope="col">Precio ref.</th>
+                    <th scope="col">Rendimiento</th>
+                    <th scope="col">Emisiones</th>
+                    <th scope="col">Uso recomendado</th>
+                  </tr>
+                </thead>
+                <tbody id="s3-compare-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Verificador de compatibilidad vehicular -->
+          <article class="card" aria-labelledby="s3-compat-title">
+            <h2 id="s3-compat-title" class="card-title">Verificador de compatibilidad vehicular</h2>
+            <p class="card-desc">Evalúa si un combustible se ajusta al tipo de motor de tu vehículo.</p>
+
+            <div class="manufacturer-notice" role="note">
+              <strong>Verificación obligatoria del fabricante:</strong> Esta herramienta es referencial. Confirma siempre el octanaje y combustible exacto en el manual del propietario o en la etiqueta de la tapa del tanque.
+            </div>
+
+            <form id="s3-compat-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="s3-vehicle-type">Tipo de vehículo *</label>
+                  <select id="s3-vehicle-type" class="input-control" required>
+                    <option value="Sedán / Hatchback">Sedán / Hatchback</option>
+                    <option value="SUV / Crossover">SUV / Crossover</option>
+                    <option value="Pick-up / Camioneta">Pick-up / Camioneta</option>
+                    <option value="Motocicleta">Motocicleta</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="s3-vehicle-year">Año del vehículo *</label>
+                  <input type="number" id="s3-vehicle-year" class="input-control" min="1990" max="2026" value="2021" required>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="s3-engine-type">Especificación del motor *</label>
+                  <select id="s3-engine-type" class="input-control" required>
+                    <option value="gasolina_estandar">Gasolina estándar (aspirado)</option>
+                    <option value="gasolina_turbo">Gasolina turbo / alta compresión</option>
+                    <option value="diesel">Diésel (Euro IV / V)</option>
+                    <option value="dual_gnv">Dual Gasolina + GNV (instalación certificada)</option>
+                    <option value="dual_glp">Dual Gasolina + GLP (instalación certificada)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="s3-target-fuel">Combustible a evaluar *</label>
+                  <select id="s3-target-fuel" class="input-control" required>
+                    <option value="Gasolina Regular">Gasolina Regular</option>
+                    <option value="Gasolina Premium">Gasolina Premium</option>
+                    <option value="Diésel B5 S-50">Diésel B5 S-50</option>
+                    <option value="GNV">GNV</option>
+                    <option value="GLP Automotriz">GLP Automotriz</option>
+                  </select>
+                </div>
+              </div>
+
+              <p id="s3-compat-error" class="form-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-accent">Verificar compatibilidad</button>
+            </form>
+
+            <div id="s3-compat-result" class="compat-box" aria-live="polite" hidden></div>
+          </article>
+        </div>
+
+        <!-- Columna derecha: IA Orientadora de Combustibles + Seguridad -->
+        <aside class="col-secondary" aria-label="Asistente de combustibles y seguridad">
+          <!-- Módulo de IA S3 -->
+          <article class="card ai-card" aria-labelledby="s3-ai-title">
+            <div class="ai-header">
+              <div>
+                <span class="ai-badge">IA Simulada</span>
+                <h2 id="s3-ai-title" class="card-title">IA Orientadora de Combustibles</h2>
+              </div>
+              <label class="switch-control">
+                <input type="checkbox" id="s3-ai-toggle" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+                <span id="s3-ai-status-text" class="switch-label">Activa</span>
+              </label>
+            </div>
+
+            <div id="s3-ai-disabled-msg" class="ai-disabled-box" hidden>
+              <p>Has desactivado la orientación por IA. Puedes usar el comparador y el verificador de compatibilidad manualmente.</p>
+            </div>
+
+            <div id="s3-ai-body">
+              <div id="s3-ai-recommendation" class="ai-output" aria-live="polite"></div>
+
+              <div class="ai-prefs-wrap">
+                <button
+                  type="button"
+                  id="s3-ai-prefs-toggle"
+                  class="btn btn-secondary btn-sm"
+                  aria-expanded="false"
+                  aria-controls="s3-ai-prefs-panel"
+                >
+                  Editar preferencias
+                </button>
+
+                <div id="s3-ai-prefs-panel" class="prefs-panel" hidden>
+                  <div class="field">
+                    <label for="s3-ai-engine">Tipo de motor</label>
+                    <select id="s3-ai-engine" class="input-control">
+                      <option value="gasolina_estandar">Gasolina estándar</option>
+                      <option value="gasolina_turbo">Gasolina turbo / alta compresión</option>
+                      <option value="diesel">Diésel</option>
+                      <option value="dual_gnv">Dual con GNV</option>
+                      <option value="dual_glp">Dual con GLP</option>
+                    </select>
+                  </div>
+                  <div class="form-grid-compact">
+                    <div class="field">
+                      <label for="s3-ai-usage">Uso habitual</label>
+                      <select id="s3-ai-usage" class="input-control">
+                        <option value="ciudad">Ciudad (tráfico urbano)</option>
+                        <option value="carretera">Carretera / viajes</option>
+                        <option value="mixto" selected>Mixto</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="s3-ai-priority">Prioridad</label>
+                      <select id="s3-ai-priority" class="input-control">
+                        <option value="ahorro">Ahorro por recorrido</option>
+                        <option value="cuidado_motor" selected>Protección del motor</option>
+                        <option value="emisiones">Menores emisiones</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="button" id="s3-ai-apply-prefs" class="btn btn-primary btn-sm">Actualizar orientación</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Seguridad y buenas prácticas -->
+          <article class="card" aria-labelledby="s3-safety-title">
+            <h2 id="s3-safety-title" class="card-title">Seguridad y buenas prácticas</h2>
+            <p class="card-desc">Recomendaciones esenciales al abastecer y conducir.</p>
+
+            <div id="s3-safety-filters" class="chip-group" role="group" aria-label="Filtrar consejos de seguridad">
+              <button type="button" class="chip is-active" data-safety="ALL" aria-pressed="true">Todos</button>
+              <button type="button" class="chip" data-safety="carga" aria-pressed="false">Al cargar</button>
+              <button type="button" class="chip" data-safety="ruta" aria-pressed="false">En ruta</button>
+              <button type="button" class="chip" data-safety="emergencia" aria-pressed="false">Emergencias</button>
+            </div>
+
+            <div id="s3-safety-list" class="safety-list"></div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p><strong>PETROPERÚ Conecta</strong> · Prototipo interactivo HCI / UX-UI con datos ficticios.</p>
+      <p>Navegación directa: <a href="#transportistas">Transportistas</a> · <a href="#empresarios">Empresarios</a> · <a href="#conductores">Conductores</a></p>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
